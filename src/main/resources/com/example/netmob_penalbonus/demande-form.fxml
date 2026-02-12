@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controlers.DemandeFormController"
+            stylesheets="@styles.css">
+
+    <top>
+        <VBox spacing="15" style="-fx-background-color: linear-gradient(to bottom right, #2c5aa0 0%, #3a7ca5 100%); -fx-padding: 20;">
+            <Label fx:id="titleLabel" styleClass="crud-header" 
+                   style="-fx-text-fill: white;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 40;" styleClass="crud-container">
+            
+            <GridPane hgap="20" vgap="20">
+                <columnConstraints>
+                    <javafx.scene.layout.ColumnConstraints percentWidth="50"/>
+                    <javafx.scene.layout.ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <Label text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="idField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Sujet:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="sujetField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="typeField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Attachments:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <TextField fx:id="attachmentsField" HBox.hgrow="ALWAYS" promptText="Drag file or click button"/>
+                    <Button text="Browse..." onAction="#onBrowseFile" styleClass="btn-primary" style="-fx-padding: 10 15;"/>
+                </HBox>
+
+                <Label text="Body:" GridPane.columnIndex="0" GridPane.rowIndex="4" style="-fx-padding: 0 0 0 0;"/>
+                <TextArea fx:id="bodyArea" GridPane.columnIndex="0" GridPane.columnSpan="2" 
+                          GridPane.rowIndex="5" prefHeight="150" wrapText="true" style="-fx-control-inner-background: #f8f9fa;"/>
+            </GridPane>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button text="Cancel" onAction="#onCancel" styleClass="btn-back" style="-fx-padding: 12 30;"/>
+                <Button text="Save" onAction="#onSave" styleClass="btn-primary" style="-fx-background-color: #27ae60; -fx-padding: 12 40; -fx-font-size: 14; -fx-font-weight: bold;"/>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

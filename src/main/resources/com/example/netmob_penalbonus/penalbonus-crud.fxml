@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controlers.PenalBonusCRUDController"
+            stylesheets="@styles.css">
+
+    <top>
+        <VBox spacing="15" style="-fx-background-color: linear-gradient(to bottom right, #1f3a52 0%, #2c5aa0 100%); -fx-padding: 20;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Back" onAction="#onBackClick" styleClass="btn-back" prefWidth="100"/>
+                <Label text="Gestion des Penal and Bonus" styleClass="crud-header" 
+                       style="-fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Add New" onAction="#onAddNew" styleClass="btn-primary" style="-fx-background-color: #27ae60; -fx-padding: 12 25;"/>
+            </HBox>
+            <Label fx:id="messageLabel" style="-fx-font-size: 14;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20;" styleClass="crud-container">
+            
+            <!-- Table Section -->
+            <VBox spacing="15">
+                <Label text="Liste des Penal and Bonus" styleClass="section-title"/>
+                
+                <TableView fx:id="penalbonusTable" prefHeight="400">
+                    <columns>
+                        <TableColumn text="ID" prefWidth="50">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="id"/>
+                            </cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Employee ID" prefWidth="100">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="employee_id"/>
+                            </cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Type" prefWidth="80">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="type"/>
+                            </cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Description" prefWidth="200">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="penalBonusDescription"/>
+                            </cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Final Decision" prefWidth="120">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="finalDecision"/>
+                            </cellValueFactory>
+                        </TableColumn>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
+

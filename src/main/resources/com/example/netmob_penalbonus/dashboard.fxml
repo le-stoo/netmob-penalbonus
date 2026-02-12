@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controlers.DashboardController"
+            stylesheets="@styles.css">
+
+    <center>
+        <VBox spacing="40" alignment="CENTER" styleClass="dashboard-container">
+            <Label text="Gestion Netmob - Penal &amp; Bonus" styleClass="dashboard-title"/>
+            <Label text="Selectionnez une entite a gerer" styleClass="dashboard-subtitle"/>
+
+            <HBox spacing="30" alignment="CENTER">
+                <Button fx:id="demandeButton" text="Gerer Demandes" 
+                        styleClass="card-button,demande-card" 
+                        onAction="#onDemandeClick" prefWidth="200" prefHeight="150"/>
+                
+                <Button fx:id="objectifButton" text="Gerer Objectifs" 
+                        styleClass="card-button,objectif-card" 
+                        onAction="#onObjectifClick" prefWidth="200" prefHeight="150"/>
+                
+                <Button fx:id="penalbonusButton" text="Gerer Penal/Bonus" 
+                        styleClass="card-button,penalbonus-card" 
+                        onAction="#onPenalBonusClick" prefWidth="200" prefHeight="150"/>
+            </HBox>
+
+
+        </VBox>
+    </center>
+
+</BorderPane>
